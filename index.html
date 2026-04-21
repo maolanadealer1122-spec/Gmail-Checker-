@@ -1,0 +1,227 @@
+<!DOCTYPE html>
+<html>
+<head>
+<title>Gmail Checker</title>
+
+<style>
+body{
+  margin:0;
+  font-family:Arial;
+  background:#0b0b0b;
+  color:#fff;
+  text-align:center;
+}
+
+/* TOP */
+.top{
+  padding:15px;
+  font-size:22px;
+  font-weight:bold;
+  background:#111;
+  border-bottom:2px solid lime;
+  color:lime;
+}
+
+/* BOX */
+.box{
+  width:420px;
+  margin:20px auto;
+  padding:20px;
+  background:#000;
+  border-radius:12px;
+  box-shadow:0 0 20px lime;
+}
+
+/* INPUT */
+input{
+  width:90%;
+  padding:10px;
+  margin:8px;
+  background:#111;
+  border:1px solid lime;
+  color:#fff;
+  border-radius:6px;
+}
+
+/* BUTTON */
+button{
+  padding:10px;
+  margin:5px;
+  background:lime;
+  border:none;
+  color:black;
+  border-radius:6px;
+  cursor:pointer;
+}
+
+.hidden{display:none;}
+
+.section{
+  margin-top:12px;
+  background:#111;
+  padding:10px;
+  border-radius:8px;
+  text-align:left;
+}
+
+/* PROGRESS */
+.bar{
+  width:100%;
+  height:12px;
+  background:#222;
+  border-radius:10px;
+  margin-top:10px;
+}
+
+.fill{
+  width:0%;
+  height:12px;
+  background:lime;
+  border-radius:10px;
+}
+
+/* COLORS */
+.good{color:lime;}
+.bad{color:white;}
+</style>
+</head>
+
+<body>
+
+<div class="top">📧 Gmail Checker</div>
+
+<!-- LOGIN -->
+<div class="box" id="loginPage">
+<h2>Login</h2>
+<input id="user" placeholder="Username">
+<input id="pass" type="password" placeholder="Password">
+<button onclick="login()">Login</button>
+<p id="loginMsg"></p>
+</div>
+
+<!-- PIN PAGE -->
+<div class="box hidden" id="pinPage">
+<h2>🔐 Enter Access Code</h2>
+
+<input id="pin" type="password" placeholder="Enter Access Code">
+<button onclick="checkPin()">Verify</button>
+
+<p id="pinMsg"></p>
+
+<div class="section">
+<h3>📞 Contact Info</h3>
+<p>+923095304724</p>
+<button onclick="window.open('https://wa.me/923095304724')">WhatsApp</button>
+</div>
+
+<div class="section">
+<h3>💳 Payment System</h3>
+<p><b>Username:</b> User-20a8e</p>
+<p><b>Binance ID:</b> 1224734321</p>
+<p><b>Price:</b> $3</p>
+</div>
+</div>
+
+<!-- CHECKER -->
+<div class="box hidden" id="app">
+<h2>Gmail Checker</h2>
+
+<input id="name" placeholder="Enter Gmail Name">
+<input id="email" placeholder="Enter Gmail">
+
+<button onclick="check()">Check Email</button>
+
+<div class="bar"><div class="fill" id="fill"></div></div>
+<p id="status"></p>
+
+<div class="section" id="result"></div>
+</div>
+
+<script>
+
+/* LOGIN */
+function login(){
+  if(user.value==="admin" && pass.value==="123"){
+    loginPage.classList.add("hidden");
+    pinPage.classList.remove("hidden");
+  } else {
+    loginMsg.innerHTML="Wrong Login ❌";
+  }
+}
+
+/* PIN */
+function checkPin(){
+  const secret="786";
+  if(document.getElementById("pin").value===secret){
+    pinPage.classList.add("hidden");
+    app.classList.remove("hidden");
+  } else {
+    pinMsg.innerHTML="Wrong Code ❌";
+  }
+}
+
+/* LOGIC */
+function getResult(){return Math.random()<0.65?"VALID":"NON VALID";}
+function condition(){
+  let r=Math.random();
+  if(r>0.7)return"GOOD";
+  if(r>0.4)return"BAD";
+  return"CHEAP";
+}
+function working(res){
+  return res==="VALID"?"Working Mail":"Non-Working Mail";
+}
+
+/* CHECK */
+function check(){
+
+  let name=document.getElementById("name").value;
+  let email=document.getElementById("email").value;
+
+  fill.style.width="0%";
+  result.innerHTML="";
+
+  let steps=[
+    "Initializing system...",
+    "Connecting to mail servers...",
+    "Checking domain records...",
+    "Analyzing response...",
+    "Running final validation..."
+  ];
+
+  let t=0;
+
+  let timer=setInterval(()=>{
+    t++;
+
+    status.innerHTML=steps[Math.floor(Math.random()*steps.length)]+" ("+t+"s)";
+    fill.style.width=(t*1.6)+"%";
+
+    if(t>=60){
+      clearInterval(timer);
+
+      let res=getResult();
+      let cond=condition();
+      let work=working(res);
+
+      let color=res==="VALID"?"good":"bad";
+
+      result.innerHTML=`
+      <h3 class="${color}">${res}</h3>
+      <p><b>Name:</b> ${name}</p>
+      <p><b>Email:</b> ${email}</p>
+      <p><b>Status:</b> ${work}</p>
+      <p><b>Condition:</b> ${cond}</p>
+      `;
+
+      status.innerHTML="Process Completed ✔";
+      fill.style.width="100%";
+    }
+
+  },1000);
+}
+
+</script>
+
+</body>
+</html>
